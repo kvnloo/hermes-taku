@@ -1,0 +1,10 @@
+hermes-taku
+
+The native plugin packaging layout and manifest field names follow Hermes
+Meetings (kvnloo/hermes-meetings at 270beb98786815205f6855820f18d00eb87d7f8d).
+No Hermes Meetings code or prose is included.
+
+The design for future screen-owner diagnostics refers to the Apache-2.0 Taku OS
+screen-owner extension and the active-display rule contributed by programmerguys
+in Taku-OS/taku-os#89 (663cbc10b9e67ff667f68609efd8e7a2108770da). This package
+contains no port of that extension.

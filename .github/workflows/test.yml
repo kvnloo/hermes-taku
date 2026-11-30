@@ -1,0 +1,36 @@
+name: Plugin checks
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  validate:
+    name: Validate plugin
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          path: plugin
+          persist-credentials: false
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
+        with:
+          repository: NousResearch/hermes-agent
+          ref: a428f5344f777ccafe389c79d5b09384abef1437 # v0.23.5
+          path: hermes-runtime
+          fetch-depth: 0
+          filter: blob:none
+          persist-credentials: false
+      - uses: ./hermes-runtime/.github/actions/setup-pm
+        with:
+          toolchain: python
+          extras: '[]'
+      - name: Check exact plugin revision
+        working-directory: plugin
+        env:
+          EXPECTED_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
+        run: |
+          test "$(git rev-parse HEAD)" = "$EXPECTED_SHA"
+          hermes --version
+          python3 -B run_tests.py
+          hermes plugins validate . --install-deps
