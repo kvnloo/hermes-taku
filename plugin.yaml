@@ -1,0 +1,32 @@
+name: hermes-taku
+version: "0.1.0"
+manifest_version: 1
+kind: standalone
+description: Pre-release package with no tools or hooks.
+requires_hermes: ">=0.20.1"
+license: Apache-2.0
+author: kvnloo
+provides_tools: []
+provides_hooks: []
+requires_env: []
+config_schema:
+  owner_only:
+    type: bool
+    default: false
+    description: Reserved opt-in for future diagnostics.
+  adb_path:
+    type: str
+    default: ""
+    description: Reserved path to a local adb executable.
+  allowed_serials:
+    type: list
+    default: []
+    description: Reserved list of device serials for future read-only queries.
+  guard_mode:
+    type: str
+    default: warn
+    description: Reserved mode for the advisory focus guard (off, warn, or block).
+  guard_block_scope:
+    type: str
+    default: allowlisted_or_unspecified
+    description: Reserved scope for block mode (allowlisted_or_unspecified or allowlisted_only).
